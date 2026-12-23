@@ -1,0 +1,12 @@
+{
+    "display_name": "Chaos Gacha",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "ganymede7890-del — gacha lists by Bronzdeck (Chaos Gacha v1.0.3, https://github.com/Bronzdeck/ChaosGacha)",
+    "version": "1.1.0",
+    "homePage": "https://github.com/ganymede7890-del/st-chaos-gacha",
+    "auto_update": true
+}
