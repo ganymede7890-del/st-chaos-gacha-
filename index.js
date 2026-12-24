@@ -109,6 +109,7 @@ const SETTINGS_DEFAULTS = {
     role: 'system',     // extension prompt role
     preset: 'gold',     // default ticket tier
     flat: false,        // uniform odds across the ticket's range (wild-style)
+    panelOpen: false,   // extensions-panel drawer state, remembered across reloads
     filters: {
         hideNsfw: true,          // PG mode — hides NSFW entries (fork default: on)
         hideNoncon: true,        // only relevant when NSFW entries are visible
@@ -1287,6 +1288,28 @@ function buildPanel() {
     </div>
 </div>`;
     anchor.append(root);
+
+    // Drawer state: own the toggle so SillyTavern's global inline-drawer
+    // handler does not slideToggle it into a different state, and remember
+    // the choice in S.panelOpen so a collapsed drawer stays collapsed on
+    // reload (and an open one stays open).
+    const drawerContent = root.querySelector('.inline-drawer-content');
+    const drawerToggle = root.querySelector('.inline-drawer-toggle');
+    const drawerIcon = root.querySelector('.inline-drawer-icon');
+    const applyDrawerState = (open) => {
+        drawerContent.classList.toggle('is-open', open);
+        if (drawerIcon) {
+            drawerIcon.classList.toggle('up', open);
+            drawerIcon.classList.toggle('down', !open);
+        }
+    };
+    drawerToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        S.panelOpen = !S.panelOpen;
+        applyDrawerState(S.panelOpen);
+        persistSettings();
+    });
+    applyDrawerState(!!S.panelOpen);
 
     state.ui.preset = root.querySelector('#cg_preset');
     state.ui.category = root.querySelector('#cg_category');

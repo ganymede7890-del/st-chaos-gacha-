@@ -18,7 +18,7 @@ Supported targets: **SillyTavern 1.19 – 1.20.1** and **TauriTavern 2.5.1 (Cana
 - **10 rarity classes** — Trash, Common, Uncommon, Rare, Elite, Epic, Legendary, Mythical, Divine, Transcendent — with the fork's colors.
 - **Thematic tag and source filters** per roll (e.g. `tag=fire`, `source=Fate`).
 - **`/gacha` slash command** (also reachable from the wand menu).
-- **Roll button** in the extensions panel with preset, category, amount and advantage selectors.
+- **Roll button** in the extensions panel with preset, category, amount and advantage selectors; the drawer starts collapsed and remembers whether you left it open or closed.
 - **Mobile-friendly result popup** with rarity-colored cards, tag pills and click-to-copy.
 - **Roll history** — the last 100 rolls, viewable any time; re-inject or re-send old results.
 - **`{{gacha_last}}` macro** — expands to the last rolled card, usable anywhere macros work.

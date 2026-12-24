@@ -7,11 +7,19 @@
 /* Extensions panel                                                    */
 /* ------------------------------------------------------------------ */
 
+/* The drawer starts collapsed, like every other extension drawer, and its
+   open/closed state is remembered across reloads (S.panelOpen): SillyTavern's
+   default .inline-drawer-content { display: none } would be overridden by a
+   plain display: flex here and force the drawer open on every reload. */
 .cg-panel .inline-drawer-content {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 8px;
     padding: 8px 4px 4px 4px;
+}
+
+.cg-panel .inline-drawer-content.is-open {
+    display: flex;
 }
 
 .cg-panel .inline-drawer-toggle {
