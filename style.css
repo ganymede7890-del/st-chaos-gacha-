@@ -264,6 +264,20 @@
     margin-bottom: 4px;
 }
 
+.cg-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72em;
+    opacity: 0.75;
+    margin-bottom: 4px;
+}
+
+.cg-card-meta .cg-keep {
+    opacity: 1;
+}
+
 .cg-card-tags {
     display: flex;
     flex-wrap: wrap;
@@ -273,12 +287,16 @@
 
 .cg-tag {
     font-size: 0.68em;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    text-transform: none;
+    letter-spacing: 0.03em;
     border: 1px solid currentColor;
     border-radius: 999px;
     padding: 1px 8px;
     opacity: 0.85;
+}
+
+.cg-tag-more {
+    opacity: 0.5;
 }
 
 .cg-card-desc {
@@ -292,15 +310,52 @@
     scrollbar-width: thin;
 }
 
-/* Rarity tiers */
-.cg-t-common    { --tier-color: #9aa0a6; }
-.cg-t-uncommon  { --tier-color: #4caf50; }
-.cg-t-rare      { --tier-color: #42a5f5; }
-.cg-t-epic      { --tier-color: #ab47bc; }
-.cg-t-legendary { --tier-color: #f6c445; }
+/* Rarity classes (fork colors) */
+.cg-r-trash       { --tier-color: #878d96; }
+.cg-r-common      { --tier-color: #9c7e5a; }
+.cg-r-uncommon    { --tier-color: #aed1d1; }
+.cg-r-rare        { --tier-color: #11d939; }
+.cg-r-elite       { --tier-color: #1172d9; }
+.cg-r-epic        { --tier-color: #6811d9; }
+.cg-r-legendary   { --tier-color: #f7d40a; }
+.cg-r-mythical    { --tier-color: #fc61ff; }
+.cg-r-divine      { --tier-color: #ff8c00; }
+.cg-r-transcendent { --tier-color: #ff0000; }
 
-.cg-t-legendary .cg-card-name {
-    text-shadow: 0 0 14px rgba(246, 196, 69, 0.45);
+.cg-r-legendary .cg-card-name,
+.cg-r-mythical .cg-card-name,
+.cg-r-divine .cg-card-name,
+.cg-r-transcendent .cg-card-name {
+    text-shadow: 0 0 14px var(--tier-shadow, rgba(255, 255, 255, 0.35));
+}
+
+/* Advantage choice / kept states */
+.cg-card.cg-discarded {
+    opacity: 0.45;
+    filter: grayscale(0.6);
+}
+
+.cg-card.cg-kept {
+    border-width: 2px;
+    box-shadow: 0 0 18px var(--tier-color, transparent);
+}
+
+.cg-kept-pill {
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tier-color, inherit);
+}
+
+.cg-discarded-pill {
+    font-weight: 400;
+    opacity: 0.8;
+    text-transform: lowercase;
+}
+
+.cg-keep {
+    cursor: pointer;
 }
 
 /* ------------------------------------------------------------------ */
